@@ -30,7 +30,8 @@ import { AtualizarClienteComponent } from './components/atualizar-cliente/atuali
     AppRoutingModule,
     MatSnackBarModule,
     MatButtonModule,
-    MatTableModule
+    MatTableModule,
+    HttpClientModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()

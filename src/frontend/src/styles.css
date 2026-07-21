@@ -9,9 +9,10 @@ html, body {
 }
 
 .snack-success {
-  background-color: #198754 !important;
+  background-color: #4caf50 !important;
+  color: #ffffff !important;
 }
-
 .snack-error {
-  background-color: #dc3545 !important;
+  background-color: #f44336 !important;
+  color: #ffffff !important;
 }

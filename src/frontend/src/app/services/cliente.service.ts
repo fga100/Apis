@@ -21,6 +21,8 @@ export class ClienteService {
   private handleError(err: HttpErrorResponse) {
     if (err.status === 0) {
       this.showMessage('Falha de conexão com o servidor', true);
+    } else if (err.status === 400) {
+      this.showMessage(err.error?.error || 'Erro de validação', true);
     } else if (err.status === 404) {
       this.showMessage('Recurso não encontrado (404)', true);
     } else if (err.status === 500) {
@@ -33,12 +35,27 @@ export class ClienteService {
 
   getClientes() {
     // Aluno - Implementar a chamada HTTP GET para obter a lista de clientes
+    return this.http.get<Cliente[]>(this.baseUrl).pipe(tap(() => this.showMessage('Lista de clientes carregada com sucesso')),
+            catchError((err) => this.handleError(err)))
   }
 
-  cadastrarCliente() {
-    // ALUNO - Implementar a chamada HTTP POST para cadastrar um novo cliente
+  //filtra o cliente por id
+  getCliente(id: number): Observable<Cliente[]> {
+      return this.http.get<Cliente[]>(`${this.baseUrl}?id=${id}`).pipe(
+        tap(() => this.showMessage('Cliente carregado com sucesso')),
+        catchError((err) => this.handleError(err))
+      );
   }
 
+  //casdastra o cliente
+  cadastrarCliente(cliente: Partial<Cliente>): Observable<Cliente> {
+      return this.http.post<Cliente>(this.baseUrl, cliente).pipe(
+        tap(() => this.showMessage('Cliente cadastrado com sucesso')),
+        catchError((err) => this.handleError(err))
+      );
+  }
+
+  //atualiza o cliete
   atualizarCliente(id: number, cliente: Partial<Cliente>): Observable<Cliente> {
     return this.http.put<Cliente>(`${this.baseUrl}/${id}`, cliente).pipe(
       tap(() => this.showMessage('Cliente atualizado com sucesso')),
